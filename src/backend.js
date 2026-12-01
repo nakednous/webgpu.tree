@@ -20,7 +20,7 @@
  * context   dispose
  * ```
  *
- * The four conventions are stated once, here, and every later verb inherits
+ * The four conventions are stated once, here, and every later call inherits
  * them: `ndcZMin` is `WEBGPU` (0), `uvOrientation` is `'top-down'` — nothing is
  * flipped anywhere, because WebGPU's texture space and a decoded image's rows
  * run the same way — `framebufferY` is `'down'`, the target's row 0 being its
@@ -155,11 +155,11 @@ function textureViewOf(tex) {
  * @returns {object} The backend `idiom`'s context record nests.
  */
 // The gizmo programs, made on first use and kept in the bridge's own cache, so a
-// verb that still draws its cache shares the pipeline this member draws through.
+// call that still draws its cache shares the pipeline this member draws through.
 const IDENTITY = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
 const WHITE = [1, 1, 1, 1];
 
-/** The programs' cache — the bridge's, shared with its verbs. @ignore */
+/** The programs' cache — the bridge's, shared with its calls. @ignore */
 const _gizmoPrograms = (ctx) => ctx.gizmoPrograms || (ctx.gizmoPrograms = { line: Object.create(null), wide: Object.create(null), tris: null, pane: null });
 
 /** @ignore */
@@ -434,7 +434,7 @@ export function createBackend(opts) {
       warnOnce(ctx, 'unsupported-bindings', 'the surface binds no storage texture or external resource, and this program declares ' + decl.unsupported.join(', ') + '.');
     }
     if (decl.bindings.some((binding) => binding.group !== 0)) {
-      warnOnce(ctx, 'bind-groups', 'the composite verbs bind group 0 only; this program declares a resource in another group.');
+      warnOnce(ctx, 'bind-groups', 'the composite calls bind group 0 only; this program declares a resource in another group.');
     }
     try {
       const { layouts, pipelineLayout, bound } = layoutsOf(decl, { vertex: { entryPoint: vs }, fragment: { entryPoint: fs } }, o.label);
@@ -498,7 +498,7 @@ export function createBackend(opts) {
       warnOnce(ctx, 'unsupported-bindings', 'the surface binds no storage texture or external resource, and this program declares ' + decl.unsupported.join(', ') + '.');
     }
     if (decl.bindings.some((binding) => binding.group !== 0)) {
-      warnOnce(ctx, 'bind-groups', 'the composite verbs bind group 0 only; this program declares a resource in another group.');
+      warnOnce(ctx, 'bind-groups', 'the composite calls bind group 0 only; this program declares a resource in another group.');
     }
     try {
       const { layouts, pipelineLayout, bound } = layoutsOf(decl, { compute: { entryPoint: entry } }, o.label);
@@ -1068,7 +1068,7 @@ export function createBackend(opts) {
      * stated to `setState` first; the depth test is off for a spec that says so.
      * A stream draws the slot its last write took, and a draw without a count
      * draws that slot's vertices. The program cache is the bridge's own
-     * (`ctx.gizmoPrograms`), so a verb that fills a cache names the same
+     * (`ctx.gizmoPrograms`), so a call that fills a cache names the same
      * pipelines here rather than making twins. A spec that carries `labels`
      * hands each of them to its `identify` sink — resolved by the layer, which
      * states the anchors and the ids.

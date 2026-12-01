@@ -28,7 +28,7 @@ no include: `program(ctx, wgsl, opts)` compiles the twin's vertex stage concaten
 caller's fragment source, one module with two entry points.
 
 
-**The runtime map** — the application's calls, the device and its record, the verbs, the composites,
+**The runtime map** — the application's calls, the device and its record, the functions behind them, the composites,
 the backend, the frame model and the asynchronous reads — is
 <a href="architecture/runtime.html" data-theme-link>interactive on a page of its own</a>, with a
 single [SVG](architecture/runtime.svg) of the same drawing beside it.

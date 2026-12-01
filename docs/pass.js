@@ -7,10 +7,10 @@
  * A WebGPU figure draws a picture with these: `fullscreen` answers the covering
  * geometry, `filter` runs a fullscreen pass over the bound target, `image` draws
  * a texture to a rect of it, `pipe` chains passes through two cached working
- * targets, and `releasePipe` frees a chain's pair. The pass program's own verb,
+ * targets, and `releasePipe` frees a chain's pair. The pass program's own call,
  * `program`, is the twin's and lives on the root page. These are
  * `@nakednous/idiom`'s, re-exported: the reference's pages document the same
- * verbs, and the twin's pass samples `vTexCoord` with v = 0 at the top where the
+ * calls, and the twin's pass samples `vTexCoord` with v = 0 at the top where the
  * reference's is bottom-up.
  *
  * ```wgsl

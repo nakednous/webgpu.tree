@@ -28,7 +28,7 @@
  * buffer's width over the canvas's client width, or over the host viewport's
  * width when a host attached one.
  *
- * **The viewport these verbs describe is the canvas's**, `[0, h, w, −h]` in
+ * **The viewport these calls describe is the canvas's**, `[0, h, w, −h]` in
  * logical pixels — the signed rectangle the screen mapping and `mat4Pick` take,
  * so a sub-viewport composes. A target's own viewport is the frame's, WebGPU's
  * own `[x, y, w, h]` from the top; that is the pass's, not the pointer's, and

@@ -1308,7 +1308,7 @@ opened. The complete license is preserved in
         </g>
         <g data-graph-role="automatic-crossover" style="--step:18">
           <path data-graph-role="automatic-crossover-underlay" d="M 333 268 L 321.5 268 Q 313.5 268 313.5 276 L 313.5 652 Q 313.5 660 305.5 660 L 294 660" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
-          <path data-edge-from="offscreen" data-edge-to="idiom" data-edge-label="the composite verbs" data-edge-key="18" data-edge-id="offscreen-idiom" data-composition-points="333,268;313.5,268;313.5,660;294,660" data-composition-crossover="halo" data-composition-independent="true" d="M 333 268 L 321.5 268 Q 313.5 268 313.5 276 L 313.5 652 Q 313.5 660 305.5 660 L 294 660" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
+          <path data-edge-from="offscreen" data-edge-to="idiom" data-edge-label="the composites" data-edge-key="18" data-edge-id="offscreen-idiom" data-composition-points="333,268;313.5,268;313.5,660;294,660" data-composition-crossover="halo" data-composition-independent="true" d="M 333 268 L 321.5 268 Q 313.5 268 313.5 276 L 313.5 652 Q 313.5 660 305.5 660 L 294 660" class="a-default" data-animate="edge" style="--step: 12;" stroke-width="1.5" marker-end="url(#arrowhead)"/>
         </g>
         <g data-graph-role="automatic-crossover" style="--step:19">
           <path data-graph-role="automatic-crossover-underlay" d="M 617 290 L 617 666 Q 617 674 609 674 L 294 674" fill="none" stroke="var(--mask)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" pointer-events="none"/>
@@ -1597,9 +1597,9 @@ opened. The complete license is preserved in
           <rect x="389.7" y="963.025" width="91.6" height="14" rx="3" class="c-mask"/>
           <text x="435.5" y="973.025" class="t-edge-emphasis" font-size="10" font-weight="500" textLength="87.6" lengthAdjust="spacingAndGlyphs" text-anchor="middle">encoders · passes</text>
         </g>
-        <g data-edge-from="offscreen" data-edge-to="idiom" data-edge-label="the composite verbs" data-edge-key="18" data-edge-id="offscreen-idiom">
-          <rect x="319.5" y="457" width="101.2" height="14" rx="3" class="c-mask"/>
-          <text x="370.1" y="467" class="t-edge-default" font-size="10" font-weight="500" textLength="97.2" lengthAdjust="spacingAndGlyphs" text-anchor="middle">the composite verbs</text>
+        <g data-edge-from="offscreen" data-edge-to="idiom" data-edge-label="the composites" data-edge-key="18" data-edge-id="offscreen-idiom">
+          <rect x="319.5" y="457" width="77.2" height="14" rx="3" class="c-mask"/>
+          <text x="358.1" y="467" class="t-edge-default" font-size="10" font-weight="500" textLength="73.2" lengthAdjust="spacingAndGlyphs" text-anchor="middle">the composites</text>
         </g>
         <g data-edge-from="gizmos" data-edge-to="idiom" data-edge-label="line pipe · HUD" data-edge-key="19" data-edge-id="gizmos-idiom">
           <rect x="414.5" y="654" width="82" height="14" rx="3" class="c-mask"/>

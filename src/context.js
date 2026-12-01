@@ -4,16 +4,16 @@
  * @license AGPL-3.0-only
  *
  * The bridge's handle is the device: `init(canvas)` makes one, configures the
- * canvas's context, and answers the record every verb takes first — the object
+ * canvas's context, and answers the record every call takes first — the object
  * the design calls `{ device, context, format }`. The record *is* `idiom`'s
  * context record, extended: the layer's bookkeeping (targets, pipe pairs,
  * declared names, texture sizes) and the twin's own (the frame, the uniform
- * arena, the camera, the view bag) live on one object, so a verb takes one
+ * arena, the camera, the view bag) live on one object, so a call takes one
  * argument and a dispose frees both halves.
  *
  * ```
  * const ctx = await init(canvas, { width, height })   // the canvas's size in device pixels
- * renderTarget(ctx, { width: 256 })                   // every composite verb takes ctx
+ * renderTarget(ctx, { width: 256 })                   // every composite call takes ctx
  * const canvasHost = host.createHost(canvas, { afterFrame: () => endFrame(ctx) })
  * dispose(ctx)                                        // the layer's targets, then the device's
  * ```
@@ -63,7 +63,7 @@ const _identity = (m) => {
  *        application writes the canvas's CSS. host: a host whose view bag
  *        `setCamera` writes.
  * @returns {Promise<object>} The context record — `{ device, context, format }`
- *          and the layer's, every verb's first argument.
+ *          and the layer's, every call's first argument.
  * @example
  * <caption>With a host attached, drag the magenta dot around a sphere of radius 100.</caption>
  * import { init, endFrame, image, renderTarget, SCREEN, setCamera, axes, handleLocus, tree, host } from 'webgpu.tree'

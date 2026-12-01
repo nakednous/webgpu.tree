@@ -148,7 +148,7 @@ function _creation(ctx, pane, colored) {
 /**
  * Run a generator into a cache and (re)upload its geometry — the layer's `fill`
  * with this bridge's creation options, which stay the cache's own after the
- * first call, so a verb allocates nothing once warm.
+ * first call, so a call allocates nothing once warm.
  * @ignore
  */
 function _fill(ctx, g, gen) {

@@ -43,7 +43,7 @@
  * The render surface is the reference's. Computation is the twin's own: WebGL 2
  * has no storage buffers and no compute shaders, so `storage`, the compute
  * `program`, `dispatch` and `readBuffer` have no counterpart to mirror — they
- * are the paradigm's depth, and the twin publishes a verb when the figure
+ * are the paradigm's depth, and the twin publishes a call when the figure
  * corpus asks for it. A cube / layered render target is still not on the
  * surface.
  */
@@ -73,7 +73,7 @@ export * as host from '@nakednous/host';
 
 /**
  * A pass program from a fragment source — the twin's `program(ctx, wgsl, opts)`.
- * @details `idiom`'s verb compiles a source into a pass program; the twin's
+ * @details `idiom`'s call compiles a source into a pass program; the twin's
  * fragment source is WGSL, and the twin's own vertex stage is prepended to it
  * (one module, two entry points) unless the source declares a `@vertex` stage.
  * `opts` is the backend's: `vertex` / `fragment` entry names, `buffers` (the

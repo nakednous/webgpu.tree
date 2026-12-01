@@ -1,5 +1,5 @@
 /**
- * @file The WGSL the composite verbs cannot do without: the pass-through vertex
+ * @file The WGSL the composite calls cannot do without: the pass-through vertex
  * stage and the flat texture program.
  * @module webgpu.tree/programs
  * @license AGPL-3.0-only
