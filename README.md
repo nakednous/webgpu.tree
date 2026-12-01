@@ -73,7 +73,7 @@ handler's draw lands in the frame.
 
 <a href="assets/architecture-stack.svg"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-stack.dark.svg">
-  <img src="assets/architecture-stack.svg" alt="The stack: the application calls webgpu.tree, which stands on @nakednous/idiom's composites, webgpu-utils' ceremony, @nakednous/tree's math and camera state, and @nakednous/host's view bag and labels.">
+  <img src="assets/architecture-stack.svg" data-theme-light="assets/architecture-stack.svg" data-theme-dark="assets/architecture-stack.dark.svg" alt="The stack: the application, this bridge, and the four packages it stands on — the composites layer, the ceremony, the math and camera state, and the DOM host.">
 </picture></a>
 
 *The stack, and where the bridge sits in it. `host` comes along for the pointer, handles, players,

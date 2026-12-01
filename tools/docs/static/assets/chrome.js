@@ -60,9 +60,32 @@ function start() {
     });
   }
 
+
+  /**
+   * The README's figures are `<picture>` elements: a browser picks their source
+   * from the system preference, which is not this site's theme. Here the theme is
+   * on the root, so the figure is resolved from it instead — the source elements
+   * go and the image takes the variant the page is in. On GitHub the `<picture>`
+   * stays as it is, and the system preference decides there.
+   */
+  function syncFigureThemes() {
+    var theme = root.dataset.theme === 'light' ? 'light' : 'dark';
+    var images = document.querySelectorAll('img[data-theme-light][data-theme-dark]');
+    for (var i = 0; i < images.length; i += 1) {
+      var img = images[i];
+      var picture = img.parentElement;
+      if (picture && picture.tagName === 'PICTURE') {
+        var sources = picture.querySelectorAll('source');
+        for (var j = 0; j < sources.length; j += 1) picture.removeChild(sources[j]);
+      }
+      img.setAttribute('src', theme === 'dark' ? img.dataset.themeDark : img.dataset.themeLight);
+    }
+  }
+
   function paintTheme() {
     root.dataset.themeChoice = choice;
     root.dataset.theme = choice === 'system' ? (dark.matches ? 'dark' : 'light') : choice;
+    syncFigureThemes();
     switches.forEach((sw) => {
       const label = sw.querySelector('.theme-label');
       const menu = sw.querySelector('.theme-menu');
