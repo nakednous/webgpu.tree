@@ -155,11 +155,11 @@ function textureViewOf(tex) {
  * @returns {object} The backend `idiom`'s context record nests.
  */
 // The gizmo programs, made on first use and kept in the bridge's own cache, so a
-// call that still draws its cache shares the pipeline this member draws through.
+// verb that still draws its cache shares the pipeline this member draws through.
 const IDENTITY = new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
 const WHITE = [1, 1, 1, 1];
 
-/** The programs' cache — the bridge's, shared with its calls. @ignore */
+/** The programs' cache — the bridge's, shared with its verbs. @ignore */
 const _gizmoPrograms = (ctx) => ctx.gizmoPrograms || (ctx.gizmoPrograms = { line: Object.create(null), wide: Object.create(null), tris: null, pane: null });
 
 /** @ignore */
@@ -434,7 +434,7 @@ export function createBackend(opts) {
       warnOnce(ctx, 'unsupported-bindings', 'the surface binds no storage texture or external resource, and this program declares ' + decl.unsupported.join(', ') + '.');
     }
     if (decl.bindings.some((binding) => binding.group !== 0)) {
-      warnOnce(ctx, 'bind-groups', 'the composite calls bind group 0 only; this program declares a resource in another group.');
+      warnOnce(ctx, 'bind-groups', 'the composite verbs bind group 0 only; this program declares a resource in another group.');
     }
     try {
       const { layouts, pipelineLayout, bound } = layoutsOf(decl, { vertex: { entryPoint: vs }, fragment: { entryPoint: fs } }, o.label);
@@ -498,7 +498,7 @@ export function createBackend(opts) {
       warnOnce(ctx, 'unsupported-bindings', 'the surface binds no storage texture or external resource, and this program declares ' + decl.unsupported.join(', ') + '.');
     }
     if (decl.bindings.some((binding) => binding.group !== 0)) {
-      warnOnce(ctx, 'bind-groups', 'the composite calls bind group 0 only; this program declares a resource in another group.');
+      warnOnce(ctx, 'bind-groups', 'the composite verbs bind group 0 only; this program declares a resource in another group.');
     }
     try {
       const { layouts, pipelineLayout, bound } = layoutsOf(decl, { compute: { entryPoint: entry } }, o.label);
