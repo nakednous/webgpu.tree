@@ -81,5 +81,19 @@ a frame has no console the reader sees. An IntersectionObserver mounts a figure 
 and **hides** it off-screen — the frame and its WebGPU device stay, because a device made after an
 earlier one was destroyed renders nothing here — and Run is the one place a frame, and so a device, is
 made again. The editor is the package's, imported only where there is an example. The examples in
-Chromium are the maintainer's gate; this folder carries no browser probe, and adding one is a decision
-the design has not taken.
+Chromium are the maintainer's gate, and `tools/docs/browser-check.mjs` is the executable part of it.
+
+## The browser probe
+
+```
+node tools/docs/browser-check.mjs [--shots <dir>] [--json]
+```
+
+It serves `site/` (so `npm run docs` comes first) and drives headless Chromium over CDP with no
+dependency, with `--enable-unsafe-webgpu` so the figures find a SwiftShader device. It checks the mount
+on every page, two editors on one page, Mod-Enter, undo and redo, byte-exact Reset, an edit typed during
+a delayed import, an editor asset that 404s, the theme colours in both themes and across a live switch,
+the longest sketch's last line, that no editor wraps, and that the architecture map under `architecture/`
+draws itself with no page error. It reads presence, geometry and computed colour, never a pixel, and the
+device it runs on is SwiftShader: a claim about what the twin *renders* on real hardware is not one this
+probe makes.

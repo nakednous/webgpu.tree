@@ -318,7 +318,7 @@ figure translated to the twin, and every example a module script under the page'
 |---|---|
 | build | `npm run docs`, after `npm run build`, into `site/` |
 | pages | ten for the modules this package declares, three for the composites it re-exports, eight for the namespaces it re-exports |
-| gate | the docs build against the ES build — every name, signature, example import and fence — and every figure on the Arc at density 1 and 2 |
+| gate | the docs build against the ES build — every name, signature, example import and fence — the browser probe (`node tools/docs/browser-check.mjs`), and every figure on the Arc at density 1 and 2 |
 | deploy | `pages.yml` on `main`: the release tag's code, or `main`'s when only documentation moved |
 
 ---
