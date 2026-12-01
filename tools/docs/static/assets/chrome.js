@@ -62,6 +62,21 @@ function start() {
 
 
   /**
+   * The standalone pages this site links to read the theme from their URL, not
+   * from this page: `?theme=` is the one seam the viewer in `architecture/`
+   * states. A reader crossing to the map therefore lands on the map in the
+   * theme they were reading in.
+   */
+  function syncThemeLinks() {
+    var theme = root.dataset.theme === 'light' ? 'light' : 'dark';
+    var links = document.querySelectorAll('a[data-theme-link]');
+    for (var i = 0; i < links.length; i += 1) {
+      var href = (links[i].getAttribute('href') || '').split('?')[0];
+      if (href) links[i].setAttribute('href', href + '?theme=' + theme);
+    }
+  }
+
+  /**
    * The README's figures are `<picture>` elements: a browser picks their source
    * from the system preference, which is not this site's theme. Here the theme is
    * on the root, so the figure is resolved from it instead — the source elements
@@ -85,6 +100,7 @@ function start() {
   function paintTheme() {
     root.dataset.themeChoice = choice;
     root.dataset.theme = choice === 'system' ? (dark.matches ? 'dark' : 'light') : choice;
+    syncThemeLinks();
     syncFigureThemes();
     switches.forEach((sw) => {
       const label = sw.querySelector('.theme-label');

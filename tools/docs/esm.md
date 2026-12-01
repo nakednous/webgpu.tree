@@ -27,6 +27,12 @@ example awaits it, and an example's first line is its import. A shader is WGSL, 
 no include: `program(ctx, wgsl, opts)` compiles the twin's vertex stage concatenated with the
 caller's fragment source, one module with two entry points.
 
+
+**The runtime map** — the application's calls, the device and its record, the verbs, the composites,
+the backend, the frame model and the asynchronous reads — is
+<a href="architecture/runtime.html" data-theme-link>interactive on a page of its own</a>, with a
+single [SVG](architecture/runtime.svg) of the same drawing beside it.
+
 <!-- caption: A camera state circling the axes, one turn every 6.3 seconds — as a module. -->
 ```js
 import { init, endFrame, image, renderTarget, SCREEN, setCamera, axes, tree } from 'webgpu.tree'
