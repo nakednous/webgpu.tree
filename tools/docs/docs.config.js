@@ -32,7 +32,10 @@ export default {
       '@nakednous/host': 'node_modules/@nakednous/host/dist/index.js',
       '@nakednous/idiom': 'node_modules/@nakednous/idiom/dist/index.js',
     },
-    static: 'tools/docs/static',   // copied verbatim into the site (assets/, models/, favicons)
+    static: 'tools/docs/static',
+    // The README's own figures, at the path the README names them at: the landing page is
+    // the README, so the architecture figure it carries is there too.
+    readmeAssets: ['assets/architecture-stack.svg', 'assets/architecture-stack.dark.svg'],   // copied verbatim into the site (assets/, models/, favicons)
     site: 'site',
   },
 

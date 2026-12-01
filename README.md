@@ -71,20 +71,14 @@ handler's draw lands in the frame.
 
 ## Architecture
 
-```
-  application  (imports webgpu-utils itself, and authors WGSL)
-      │
-      ▼
-  webgpu.tree                 ← this package: the GPU, thinly
-      │
-      ├── @nakednous/idiom    ← targets, passes, pipe, state — the composites
-      │
-      ├── @nakednous/host     ← pointer, handles, players, streams, media
-      │
-      ├── @nakednous/tree     ← math, spaces, animation, visibility
-      │
-      └── webgpu-utils        ← peer dependency
-```
+<a href="assets/architecture-stack.svg"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/architecture-stack.dark.svg">
+  <img src="assets/architecture-stack.svg" alt="The stack: the application calls webgpu.tree, which stands on @nakednous/idiom's composites, webgpu-utils' ceremony, @nakednous/tree's math and camera state, and @nakednous/host's view bag and labels.">
+</picture></a>
+
+*The stack, and where the bridge sits in it. `host` comes along for the pointer, handles, players,
+streams and media; `tree` for the math, spaces, animation and visibility; `idiom` for the composites
+both bridges share.*
 
 `@nakednous/ui` is an optional peer of the application, not a dependency of the bridge.
 Dependency direction is strict: `{ tree, host, idiom } ← webgpu.tree`; nothing flows back.
